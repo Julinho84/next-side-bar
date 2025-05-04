@@ -1,0 +1,14 @@
+[
+  {
+    "hrefUrl": "hombre",
+    "imageUrl": "categories/01.webp",
+    "name": "Hombre",
+    "alt": "Hombre"
+  },
+  {
+    "hrefUrl": "nino",
+    "imageUrl": "categories/07.webp",
+    "name": "Niño",
+    "alt": "Niño"
+  }
+]

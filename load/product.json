@@ -1,0 +1,485 @@
+[
+  {
+    "name": "Toalla",
+    "nameShort": "Toalla",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "toalla",
+    "urlImage": "shop/03.webp",
+    "money": "PER",
+    "percentageDesc": 70,
+    "category": "hombre",
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/06.gif",
+      "product-images/03.webp",
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp",
+      "product-images/06.gif"
+    ],
+    "metadata":{ 
+      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus at enim ligula. Vivamus mollis, tortor a malesuada luctus, est velit consectetur velit, a maximus dui urna sed est. Sed bibendum ornare luctus. Duis semper dapibus mauris, et pellentesque diam pellentesque nec. Cras non erat ornare, ultricies libero at, semper est. Aliquam finibus quam et est gravida ultrices. Donec vel pharetra ipsum. Etiam hendrerit, dui ut fringilla finibus, lectus nisl tincidunt nulla, sit amet pellentesque tellus lacus a mauris. Donec tincidunt, augue quis porttitor dapibus, enim lectus maximus mauris, quis congue purus nulla eget nisl. Proin mollis, metus id pulvinar vulputate, enim arcu interdum massa, non placerat neque ligula non metus. Vestibulum imperdiet lacus quam, a viverra quam sagittis in. Etiam accumsan tortor quis iaculis ornare. Curabitur in risus placerat lorem sodales tempus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus vitae dui aliquam, cursus diam sed, pharetra elit. Nulla velit metus, finibus id quam lacinia, pulvinar efficitur purus.",
+      "keywords": "toalla, ropa, hombre, mujer, niño",
+      "title": "Toalla de baño",
+      "og:title": "Toalla de baño",
+      "og:description": "Lorem ipsum dolor sit amet.",
+      "og:image": "product-images/01.webp",
+      "og:image:alt": "Toalla de baño",
+      "og:image:width": 1200,
+      "og:image:height": 630,
+      "og:image:type": "image/webp",
+      "og:image:secure_url": "product-images/01.webp",
+      "og:type": "website",
+      "og:url": "https://example.com/toalla",
+      "og:site_name": "Tienda de Ropa",
+      "og:locale": "es_PE",
+      "robots": "index, follow",
+      },
+    "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus at enim ligula. Vivamus mollis, tortor a malesuada luctus, est velit consectetur velit, a maximus dui urna sed est. Sed bibendum ornare luctus. Duis semper dapibus mauris, et pellentesque diam pellentesque nec. Cras non erat ornare, ultricies libero at, semper est. Aliquam finibus quam et est gravida ultrices. Donec vel pharetra ipsum. Etiam hendrerit, dui ut fringilla finibus, lectus nisl tincidunt nulla, sit amet pellentesque tellus lacus a mauris. Donec tincidunt, augue quis porttitor dapibus, enim lectus maximus mauris, quis congue purus nulla eget nisl. Proin mollis, metus id pulvinar vulputate, enim arcu interdum massa, non placerat neque ligula non metus. Vestibulum imperdiet lacus quam, a viverra quam sagittis in. Etiam accumsan tortor quis iaculis ornare. Curabitur in risus placerat lorem sodales tempus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus vitae dui aliquam, cursus diam sed, pharetra elit. Nulla velit metus, finibus id quam lacinia, pulvinar efficitur purus."
+  },
+  {
+    "name": "Pantalon",
+    "nameShort": "Pantalon",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "pantalon",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "hombre",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp",
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Camisa",
+    "nameShort": "Camisa",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "camisa",
+    "urlImage": "shop/03.webp",
+    "money": "PER",
+    "percentageDesc": 70,
+    "category": "hombre",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Falda",
+    "nameShort": "Falda",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "falda",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "hombre",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Short",
+    "nameShort": "Short*",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "short",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "hombre",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Vestido",
+    "nameShort": "Vestido",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "vestido",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 60,
+    "category": "mujer",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Chaqueta",
+    "nameShort": "Chaqueta",
+    "price": 35,
+    "priceOffert": 35.7,
+    "hrefUrl": "chaqueta",
+    "urlImage": "shop/05.webp",
+    "money": "PER",
+    "percentageDesc": 20,
+    "category": "mujer",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Toalla",
+    "nameShort": "Toalla",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "toalla",
+    "urlImage": "shop/03.webp",
+    "money": "PER",
+    "percentageDesc": 70,
+    "category": "nino",
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/06.gif",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus at enim ligula. Vivamus mollis, tortor a malesuada luctus, est velit consectetur velit, a maximus dui urna sed est. Sed bibendum ornare luctus. Duis semper dapibus mauris, et pellentesque diam pellentesque nec. Cras non erat ornare, ultricies libero at, semper est. Aliquam finibus quam et est gravida ultrices. Donec vel pharetra ipsum. Etiam hendrerit, dui ut fringilla finibus, lectus nisl tincidunt nulla, sit amet pellentesque tellus lacus a mauris. Donec tincidunt, augue quis porttitor dapibus, enim lectus maximus mauris, quis congue purus nulla eget nisl. Proin mollis, metus id pulvinar vulputate, enim arcu interdum massa, non placerat neque ligula non metus. Vestibulum imperdiet lacus quam, a viverra quam sagittis in. Etiam accumsan tortor quis iaculis ornare. Curabitur in risus placerat lorem sodales tempus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus vitae dui aliquam, cursus diam sed, pharetra elit. Nulla velit metus, finibus id quam lacinia, pulvinar efficitur purus."
+  },
+  {
+    "name": "Pantalon",
+    "nameShort": "Pantalon",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "pantalon",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "nino",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Camisa",
+    "nameShort": "Camisa",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "camisa",
+    "urlImage": "shop/03.webp",
+    "money": "PER",
+    "percentageDesc": 70,
+    "category": "nino",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Falda",
+    "nameShort": "Falda",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "falda",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "nino",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Short de vertir para hombre",
+    "nameShort": "Short",
+    "price": 45,
+    "priceOffert": 45.7,
+    "hrefUrl": "short",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 10,
+    "category": "nino",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Vestido",
+    "nameShort": "Vestido",
+    "price": 50,
+    "priceOffert": 49.8,
+    "hrefUrl": "vestido",
+    "urlImage": "shop/04.webp",
+    "money": "PER",
+    "percentageDesc": 60,
+    "category": "mujer",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Chaqueta",
+    "nameShort": "Chaqueta",
+    "price": 35,
+    "priceOffert": 35.7,
+    "hrefUrl": "chaqueta",
+    "urlImage": "shop/05.webp",
+    "money": "PER",
+    "percentageDesc": 20,
+    "category": "mujer",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  },
+  {
+    "name": "Chaqueta",
+    "nameShort": "Chaqueta",
+    "price": 35,
+    "priceOffert": 35.7,
+    "hrefUrl": "chaqueta",
+    "urlImage": "shop/05.webp",
+    "money": "PER",
+    "percentageDesc": 20,
+    "category": "mujer",
+    "colors": [
+      "rojo",
+      "verde",
+      "amarillo",
+      "azul"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "pathimages": [
+      "product-images/01.webp",
+      "product-images/02.webp",
+      "product-images/03.webp",
+      "product-images/04.webp",
+      "product-images/05.webp"
+    ],
+    "details": "Este es un Pantalon apta para vestir"
+  }
+]

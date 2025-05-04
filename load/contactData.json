@@ -1,0 +1,58 @@
+{
+  "identificacion": "123456",
+  "owner": "Flor Hernandez Loya",
+  "shopping": "Ariflor",
+  "metadata": {
+    "title": "Ariflor",
+    "description": "tienda, ropa, jovenes, jovencitas, accesorioss",
+    "questions": [
+      {
+        "question": "¿Cómo puedo hacer un pedido?",
+        "answer": "Puedes hacer un pedido a través de nuestro sitio web. Navega por nuestros productos, selecciona lo que deseas y agrégalo al carrito. Luego, sigue el proceso de pago."
+      },
+      {
+        "question": "¿Cuánto tiempo tarda en llegar mi pedido?",
+        "answer": "El tiempo de entrega depende de tu ubicación y del método de envío seleccionado. Generalmente, los pedidos se procesan en 1-3 días hábiles y el envío puede tardar entre 3-7 días hábiles."
+      },
+      {
+        "question": "¿Puedo cambiar o devolver un producto?",
+        "answer": "Sí, aceptamos cambios y devoluciones dentro de los 30 días posteriores a la recepción del pedido. Asegúrate de que el producto esté en su estado original y sin usar."
+      },
+      {
+        "question": "¿Qué métodos de pago aceptan?",
+        "answer": "Aceptamos Yape, Plin y efectivo."
+      },
+      {
+        "question": "¿Tienen tienda física?",
+        "answer": "No, actualmente solo operamos en línea."
+      },
+      {
+        "question": "¿Hacen envíos internacionales?",
+        "answer": "No, hacemos envíos internacionales."
+      },
+      {
+        "question": "¿Cómo puedo contactar con el servicio al cliente?",
+        "answer": "Puedes contactarnos a través de nuestro correo electrónico o número de teléfono que se encuentra en la sección de contacto."
+      },
+      {
+        "question": "¿Qué debo hacer si recibo un producto dañado o incorrecto?",
+        "answer": "Si recibes un producto dañado o incorrecto, contáctanos inmediatamente para resolver el problema."
+      }
+    ]
+  },
+  "aboutUs": {
+    "title": "Ofrecer ropa y accesorios de moda para jóvenes y jovencitas",
+    "details": "Ariflor es una tienda en línea dedicada a ofrecer ropa y accesorios de moda para jóvenes y jovencitas. Nos apasiona la moda y nos esforzamos por brindar productos de alta calidad y un excelente servicio al cliente. Nuestro objetivo es ayudarte a encontrar el estilo perfecto que refleje tu personalidad.",
+    "imageUrl": "page-banner/06.webp"
+  },
+  "announcement": [
+    "banner-sliders/02.webp",
+    "banner-sliders/03.webp",
+    "banner-sliders/04.webp",
+    "banner-sliders/05.webp",
+    "banner-sliders/06.webp"
+  ],
+  "phone": "+56975936801",
+  "email": "ariflor@gmail.com",
+  "detailsAdd": []
+}

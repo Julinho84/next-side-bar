@@ -4,6 +4,28 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 First, run the development server:
 
+install shadcn => bun add -g shadcn 
+
+Note : only execute cmd terminal
+set NODE_TLS_REJECT_UNAUTHORIZED=0 => Disable
+set NODE_TLS_REJECT_UNAUTHORIZED=1 => Enable
+apply => shadcn init
+add component => shadcn add button
+                 shadcn add input
+                 shadcn add dialog
+                 shadcn add drawer
+                 shadcn add command
+                 shadcn add sidebar
+                 shadcn add card
+                 shadcn add label
+                 shadcn add dialog
+                 shadcn add command
+                 shadcn add popover
+                 shadcn add collapsible
+disable certificate
+set NODE_TLS_REJECT_UNAUTHORIZED=0
+First, run the development server:
+
 ```bash
 npm run dev
 # or
