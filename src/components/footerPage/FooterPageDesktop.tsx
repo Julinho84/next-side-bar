@@ -6,9 +6,7 @@ import { ShoppingBag } from "lucide-react"
 import { Button } from "../ui/button";
 import { useSidebar } from "@/components/ui/sidebar"
 
-export default function FooterPageDesktop(
-  {extension}:
-  {extension:string}) {
+export default function FooterPageDesktop() {
 
   const { open, setOpen } = useSidebar();
   

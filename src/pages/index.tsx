@@ -30,27 +30,6 @@ interface InitProps {
   lsProductBanner:Array<Product>;
 }
 
-const settingsBannerCarrousel = {
-  dots: true,
-  arrows: false,
-  infinite: true,
-  speed: 1000,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplay: false
-};
-
-
-const settingsProductCarrousel = {
-  arrows: true,
-  dots: true,
-  infinite: false,
-  speed: 1000,
-  slidesToShow: 2,
-  slidesToScroll: 2,
-  initialSlide: 0,
-};
-
 //object-fill md:object-cover
 const carrouselBanner = (urlImages:string):React.ReactNode =>  
   (
@@ -111,11 +90,8 @@ export default function Home({ listInit } : InferGetStaticPropsType<typeof getSt
                           pathSite={`${staticPathSite}`}
                           statichrefProduct={statichrefProduct}
                           extension={extension}
-                          settingsCarrousel={settingsBannerCarrousel}
                           childrenBannerCarrousel={carrouselBanner}
                           childrenProductCarrousel={carrouselProduct}
-                          isSlideContainerProduct={true}
-                          settingsProduct={settingsProductCarrousel}
                           lsProductGrid={listInit.lsProductGrid}
                           lsProductBanner={listInit.lsProductBanner} />
     </>

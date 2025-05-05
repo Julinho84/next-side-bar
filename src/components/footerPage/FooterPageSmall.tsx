@@ -8,9 +8,7 @@ import { Button } from "../ui/button";
 import { ShoppingBag,CircleHelp } from "lucide-react"
 
 
-export default function FooterPageSmall(
-  {extension}:
-  {extension:string}) {
+export default function FooterPageSmall() {
 
   const { openMobile, setOpenMobile } = useSidebar();
   
@@ -78,7 +76,7 @@ export default function FooterPageSmall(
           </Button>
         </div>
      </div>
-     <div className="flex fixed bottom-0 left-0  px-5 mb-5">
+     <div className="flex fixed bottom-0 left-0  px-5 mb-15">
         <div className={`flex 
               items-center 
               gap-2
@@ -98,10 +96,9 @@ export default function FooterPageSmall(
             href={`${questions}`}
             onClick={handleClick(`${questions}`)}
           >
-            <div className="icon text-xl">
+            <div className="icon text-sm">
               <CircleHelp />
             </div>
-            <div className="text-xl">Dudas</div>
           </Link>
         </div>
      </div>

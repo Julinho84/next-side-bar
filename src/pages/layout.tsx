@@ -12,9 +12,7 @@ import FooterPage from "@/components/footerPage/FooterPage";
 export default function Layout({ children }: { children: React.ReactNode }) {
   const staticPathImages = process.env.NEXT_PUBLIC_PATH_IMAGES ?? '';
   const staticPathSite = process.env.NEXT_PUBLIC_PATH_SITE ?? '';
-  const extension = `${process.env.IS_PROD?.toLowerCase() === 'true'? '.html': ''}`;
 
-  
 
   return (<>
     <ScreenWidthProvider>
@@ -30,7 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               {children}
             </main>
             <footer className="container w-full">
-                <FooterPage  extension={extension} />
+                <FooterPage/>
             </footer>
             <DialogContentComponent title="Finalizar la compra" >
               <ModalSell />

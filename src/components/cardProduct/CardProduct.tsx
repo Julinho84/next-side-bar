@@ -1,29 +1,28 @@
 import Image from 'next/image';
 import { useRouter } from 'next/router'
-import { useAppDispatch,useAppSelector } from '@/store';
+import { useAppDispatch } from '@/store';
 import { CartActionsSaga } from '@/store/sagas/cart';
 import Product from '@/domain/Product';
 import { formatCurrency } from '@/utils';
 import { Button } from '../ui/button';
 import { Label } from '../ui/label';
-
+import { ShoppingBasket } from 'lucide-react';
 
   export default function CardProduct({
-    product ,staticHrefProduct,staticPathSite
-    ,staticPathImages,buttonColorSell
-    , extension
+    product,
+    staticHrefProduct,
+    staticPathSite,
+    staticPathImages,
+    extension
   }:{ product: Product
     , staticHrefProduct: string
     , staticPathSite: string
     , staticPathImages: string
-    , buttonColorSell?:string
     , extension: string
    }
   ) {
         const dispatch = useAppDispatch();
-        // const {items} = useAppSelector(
-        //          (store) => store.CartReducer,
-        // );
+
         const router = useRouter();
 
         const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -47,7 +46,7 @@ import { Label } from '../ui/label';
                                         <Button variant={"destructive"}
                                                 className="rounded-md"
                                                 onClick={addItem(product)}>
-                                                <i className='bi bi-bag-check' />
+                                                <ShoppingBasket className={`h-40 w-40`} />
                                                 <span>Añadir</span>
                                         </Button>
                                         <div className="flex flex-col sm:max-2xl:flex-row 2xl:flex-row items-center gap-2">

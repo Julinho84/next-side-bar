@@ -2,10 +2,11 @@ import { formatCurrency,mapComponentNames } from "@/utils";
 import  Product  from '@/domain/Product';
 import { useAppDispatch } from "@/store";
 import { CartActionsSaga } from '@/store/sagas/cart';
-import { ReactElement, ReactNode, useState } from "react";
+import { ReactElement, useState } from "react";
 import { cn } from "@/lib/utils"
-import { Button } from "../ui/button";
-import ComboBox from "../combo/Combo";
+import { Button } from "@/components/ui/button";
+import ComboBox from "@/components/combo/Combo";
+import { ShoppingBasket } from 'lucide-react';
 
 
 
@@ -74,19 +75,17 @@ import ComboBox from "../combo/Combo";
                   <></>
                   :   <>
                       <h6 className="my-3">Colores</h6>
-                       { product.colors.length > 5 ?
-                          <div className="flex items-center gap-3 w-full">
-                            <ComboBox className={`w-full`} mapValues={mapColors} 
+                       { product.colors.length > 6 ?
+                            <ComboBox className={`flex`} mapValues={mapColors} 
                                     value={selectColor} 
                                     setValue={setSelectColor}
                                     placeholder={"colores"}
                                     placeholderFinder={"Buscar color..."}
-                                    notElementsFound={"Color no existe"}/>
-                          </div> :
-                          <div className="flex items-center gap-3 w-full">
+                                    notElementsFound={"Color no existe"}/> :
+                          <div className="grid sm:max-2xl:grid-cols-5 2xl:grid-cols-5 grid-cols-3 gap-1">
                             {product.colors!.map((item, index) => (
                             <div className="flex items-center rounded-lg hover:border-3 hover:border-primary" key={index} style={
-                              {...(item === selectColor ? { border: '3px solid var(--primary)' } : {})}}>
+                              {...(item === selectColor ? { border: '2px solid var(--primary)' } : {})}}>
                               <Button variant={'colors'} style={{
                                 ...{ backgroundColor: `${mapComponentNames.get(item)}`, border: '0', cursor: 'pointer' },
                                 ...(item === selectColor ? { border: '3px solid var(--primary)' } : {})
@@ -104,29 +103,33 @@ import ComboBox from "../combo/Combo";
                 : product.sizes.length <= 0 ? 
                   <></>
                  :<> 
-                   <h6 className="my-3">Seleccione Talla</h6>
-                    <div className="flex items-center gap-2 w-full">
-                        <ComboBox className={`w-full`} mapValues={mapSizes} 
+                    <h6 className="my-3">Seleccione Talla</h6>
+                    { product.sizes.length > 6 ?
+                        <ComboBox className={`flex`} mapValues={mapSizes} 
                                   value={selectSize} 
                                   setValue={setSelectSize}
                                   placeholder={"talla"}
                                   placeholderFinder={"Buscar talla..."}
-                                  notElementsFound={"Talla no existe"}/>
-                      {/* {product.sizes!.map((item, index) => (
-                          <Button variant={'outline'} onClick={(e) => setSelectSize(item)} 
-                          style={item === selectSize ? 
-                          { backgroundColor: 'var(--primary)',color:'var(--primary-foreground)'} : {}}>
-                            {item}
-                          </Button>
-                      ))} */}
-                    </div>
+                                  notElementsFound={"Talla no existe"}/> :
+                      <div className="grid sm:max-2xl:grid-cols-5 2xl:grid-cols-5 grid-cols-3 gap-3">
+                       {  
+                          product.sizes!.map((item, index) => (
+                            <Button key={index} variant={'outline'} onClick={(e) => setSelectSize(item)} 
+                            style={item === selectSize ? 
+                            { backgroundColor: 'var(--primary)',color:'var(--primary-foreground)'} : {}}>
+                              {item}
+                            </Button>
+                          ))
+                        }
+                       </div>
+                    }
                    </>
               }
-              <div className="flex gap-4 my-3">
+              <div className="flex gap-4 my-3 ">
                     <Button variant={'destructive'}
                           className="rounded-md"
                           onClick={addItem(product)}>
-                          <i className='bi bi-bag-check' />
+                          <ShoppingBasket className={`h-40 w-40`} />
                           <span>Añadir</span>
                     </Button>
                     {/* <ButtonBudget data-color={buttonColorSell}

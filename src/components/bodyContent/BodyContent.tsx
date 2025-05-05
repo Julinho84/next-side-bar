@@ -10,21 +10,17 @@ import React from 'react';
 
 function BodyContent(
   {listElementBanner,listCategory,staticPathImage,
-   pathSite,statichrefProduct,
-   settingsCarrousel,settingsProduct,extension,
+   pathSite,statichrefProduct,extension,
    childrenBannerCarrousel,childrenProductCarrousel,
-   lsProductGrid,lsProductBanner,isSlideContainerProduct}:
+   lsProductGrid,lsProductBanner}:
   {listElementBanner:Array<string>,listCategory:Array<Category>
     ,staticPathImage:string,pathSite:string,
     statichrefProduct:string,
-    settingsProduct?:any,
-    settingsCarrousel:any,
     extension:string,
     childrenBannerCarrousel:(elements: any) => React.ReactNode,
     childrenProductCarrousel:(elements: any) => React.ReactNode,
     lsProductGrid:Array<Product>,
-    lsProductBanner:Array<Product>,
-    isSlideContainerProduct?:boolean}
+    lsProductBanner:Array<Product>}
 ) {
 
   const plugin = React.useRef(

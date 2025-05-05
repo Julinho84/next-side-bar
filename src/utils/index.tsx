@@ -47,6 +47,26 @@ export const formatCurrency = (
     }
   };
 
+  export interface GalleryItem {
+    src: string
+    width: number
+    height: number
+    alt?: string
+    caption?: string
+  }
+
+  export function itemsGalery<T> ({listElement,staticPathSite,staticPathImages,isSmaller}
+                                 :{listElement:Array<T>, staticPathSite:string,
+                                   staticPathImages:string,isSmaller:boolean}
+  ): Array<GalleryItem> {  
+    return listElement.map((element:T) =>{
+      return  {
+        src: `${staticPathSite}${staticPathImages}${element}`, 
+        width: isSmaller ? 600: 800,
+        height: isSmaller ? 800: 1000 
+      } }) as Array<GalleryItem>;
+  };
+
   export const loadCategory = async (nameFile:string): Promise<Array<Category> | undefined>  => {
     try {
         const absolutePath:any = await import(`${process.env.NEXT_PATH_FILES}/${nameFile}`);

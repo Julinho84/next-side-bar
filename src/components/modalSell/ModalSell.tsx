@@ -55,7 +55,7 @@ export default function ModalSell() {
         const handleCloseDispatch = () => {
             const phoneOwner = contact?.phone || (process.env.NEXT_PHONE_VITRINEAME || '');
             const shopping = contact?.shopping || (process.env.NEXT_NAME_VITRINEAME || '');
-            let message:string= `Hola%20*${shopping}*,%20soy%20*${name}*%20y%20estoy%20interesado%20en:`; 
+            let message:string= `👋 Hola%20*${shopping}*,%20soy%20*${name}*%20y%20estoy%20interesado%20en:%0a`; 
             const cartBuy = sessionStorage.getItem('cartBuy');
             const buycart:BuyCart = cartBuy ? JSON.parse(cartBuy) : null;
               if (buycart != null)  {   
@@ -64,12 +64,12 @@ export default function ModalSell() {
                     message = listItem.reduce((acc: string, item: Product,index:number) => {
                         const detalleAditional:string = Object.keys({...item.selectAddional})
                                         .reduce((acc: string, value: string) =>`${acc}, ${value}: ${item.selectAddional[value]}`,'');
-                        return `${acc} %0a ${index + 1}. ${item.name}${detalleAditional},%20cantidad:%20${item.quantity}.`;
+                        return `${acc} %0a ${index + 1}.📦%20${item.name}${detalleAditional},%20cantidad:%20${item.quantity}.`;
                     }
                     , message);
                   }
               }
-            message = `${message} %0a Favor%20contactarse%20conmigo%20al%20teléfono%20 *${codeCountry}${phone}* %20a%20la%20brevedad.`
+            message = `${message} %0a📱 Favor%20contactarse%20conmigo%20%20a%20la%20brevedad.`
             const textUrimessage = `${urlWhatsapp}phone=${phoneOwner}&text=${message}`;
             console.log(textUrimessage);  
             setMessage(textUrimessage);

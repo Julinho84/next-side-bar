@@ -5,7 +5,7 @@ import Product, { initProduct }  from '@/domain/Product';
 import { loadProduct, spawn } from '@/utils';
 import ShareButton from '@/components/shareButton/ShareButton';
 import Image  from 'next/image';
-import CarouselContaint from '@/components/carouselContaint/CarouselContaint';
+import CarouselContaintProduct from '@/components/carouselContaint/CarouselContainProduct';
 
 interface MetaDataProduct {
     title: string,
@@ -107,12 +107,12 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
           lg:gap-10
           xl:gap-10
           2xl:gap-25'>
-              <CarouselContaint classMainname={'flex flex-col sm:max-2xl:basis-1/2 2xl:basis-1/2 gap-4'} 
+              <CarouselContaintProduct classMainname={'flex flex-col sm:max-2xl:basis-1/2 2xl:basis-1/2 gap-4'} 
                                 classCarouselContentName='place-items-center 
                                                           sm:max-2xl:place-items-start 
                                                           2xl:place-items-start'
-                                // classCarouselItemName='place-items-center'
                                 listElement={init.product.pathimages}
+                                product={init.product}
                                 childrenItem={productBanner}
                                 childrenItemNano={productBannerNano}
                                 showArrow={false}

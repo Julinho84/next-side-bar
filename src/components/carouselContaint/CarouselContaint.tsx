@@ -7,7 +7,6 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
-import { Button } from '../ui/button';
 
 export default function CarouselContaint<T>(
   {
@@ -18,7 +17,6 @@ export default function CarouselContaint<T>(
     classCarouselContentName,
     classCarouselItemName,
     showArrow = true,
-    showCustomPadding = false,
     ...carouselProps
   }: {
     classMainname?: string;
@@ -28,24 +26,8 @@ export default function CarouselContaint<T>(
     classCarouselContentName?: string;
     classCarouselItemName?: string;
     showArrow?: boolean;
-    showCustomPadding?: boolean;
   } & React.ComponentProps<typeof Carousel>
 ) {
-  const [api, setApi] = React.useState<CarouselApi>();
-  // const [currentlistElement, setCurrentlistElement] = React.useState<T | null>(null);
-
-  // useEffect(() => {
-  //   if (!api) {
-  //     return;
-  //   }
-  //   const current = api.selectedScrollSnap();
-  //   setCurrentlistElement(listElement[current]);
-
-  //   api.on("select", () => {
-  //     const current = api.selectedScrollSnap();
-  //     setCurrentlistElement(listElement[current]);
-  //   });
-  // }, [api, listElement]);
 
   const Wrapper = ({ children }: { children?: React.ReactNode }) => {
     return children ? React.Children.map(children, (child) =>
@@ -58,13 +40,9 @@ export default function CarouselContaint<T>(
     :<></>
   };
 
-  const handleThumbnailClick = (index: number) => {
-    api?.scrollTo(index)
-  }
-
   return (
     <div className={classMainname}>
-      <Carousel setApi={setApi} {...carouselProps}>
+      <Carousel {...carouselProps}>
         <CarouselContent className={classCarouselContentName}>
           {listElement.length > 0
             ? listElement.map((item, index) => (
@@ -77,29 +55,6 @@ export default function CarouselContaint<T>(
         {showArrow && <CarouselPrevious />}
         {showArrow && <CarouselNext />}
       </Carousel>
-      {
-        showCustomPadding && 
-        <Carousel>
-            <CarouselContent className="flex gap-1">
-              {listElement.length > 0 && childrenItemNano
-                ? listElement.map((item, index) => (
-                    <CarouselItem key={index} 
-                      className="basis-1/4 max-h-[8vh] sm:max-h-[10vh] md:max-h-[13vh] lg:max-h-[17vh] xl:max-h-[20vh] 2xl:max-h-[20vh]"
-                                 onClick={() => handleThumbnailClick(index)}>
-                         <div className="rounded-md" onClick={() => handleThumbnailClick(index)}>
-                          {Wrapper({ children: childrenItemNano(item) })}
-                          </div>
-                    </CarouselItem>
-                  ))
-                : <></>}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-      }
-      <div className="flex gap-1">
-        <hr/>
-      </div>
     </div>
   );
 };
