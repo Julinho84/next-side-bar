@@ -10,6 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
+# sites local
+/nextjs
 # sites
 /rich
 /ariflor

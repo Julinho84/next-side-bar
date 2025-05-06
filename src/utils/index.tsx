@@ -40,7 +40,8 @@ export const formatCurrency = (
             quantity: element.quantity || 0,
             money: element.money || '',
             details: element.details || '',
-            subtotal: element.subtotal || 0
+            subtotal: element.subtotal || 0,
+            metadata: element.metadata || {},
           } }) as Array<Product>;
     } catch (error) {
       console.error('Error reading file:', error);

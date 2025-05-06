@@ -62,9 +62,13 @@ export default function ModalSell() {
                   if (buycart.items.length>0) {
                     const listItem:Product[] = buycart.items;
                     message = listItem.reduce((acc: string, item: Product,index:number) => {
-                        const detalleAditional:string = Object.keys({...item.selectAddional})
-                                        .reduce((acc: string, value: string) =>`${acc}, ${value}: ${item.selectAddional[value]}`,'');
-                        return `${acc} %0a ${index + 1}.📦%20${item.name}${detalleAditional},%20cantidad:%20${item.quantity}.`;
+                        if (item.selectAddional !== undefined) {
+                            const detalleAditional:string = Object.keys({...item.selectAddional})
+                                            .reduce((acc: string, value: string) =>`${acc}, ${value}: ${item.selectAddional![value]}`,'');
+                            return `${acc} %0a ${index + 1}.📦%20${item.name}${detalleAditional},%20cantidad:%20${item.quantity}.`;
+                        } else {
+                            return `${acc} %0a ${index + 1}.📦%20${item.name},%20cantidad:%20${item.quantity}.`;
+                        }
                     }
                     , message);
                   }

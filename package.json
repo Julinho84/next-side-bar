@@ -6,7 +6,7 @@
     "validate:files": "env-cmd -f ./config/env/.env.development node ./validate-files.js",
     "rebuild:images": "env-cmd -f ./config/env/.env.development node ./rebuild-images.js",
     "dev": "npm run validate:files && env-cmd -f ./config/env/.env.development next dev --turbopack",
-    "build:next": "npm run validate:files && env-cmd -f ./config/env/.env.development next build",
+    "build": "npm run validate:files && env-cmd -f ./config/env/.env next build",
     "build:pe": "npm run validate:files && env-cmd -f ./config/env/.env.pe next build",
     "build:cl": "npm run validate:files && env-cmd -f ./config/env/.env.cl next build",
     "start": "env-cmd -f ./config/env/.env.development next start",

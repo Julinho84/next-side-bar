@@ -7,21 +7,6 @@ import ShareButton from '@/components/shareButton/ShareButton';
 import Image  from 'next/image';
 import CarouselContaintProduct from '@/components/carouselContaint/CarouselContainProduct';
 
-interface MetaDataProduct {
-    title: string,
-    description: string,
-  }
-  
-const settingsProduct = {
-  dots: true,
-  arrows: true,
-  infinite: true,
-  slidesToShow: 1,
-  slidesToScroll: 1,
-  autoplay: false,
-  speed: 1000
-};
-
 const staticPathImages = process.env.NEXT_PUBLIC_PATH_IMAGES;
 const staticPathSite = process.env.NEXT_PUBLIC_PATH_SITE ?? '';
 
@@ -55,7 +40,7 @@ export async function getStaticPaths() {
 interface DetailProduct {  
     nameProducto: string
     product: Product;
-    metadata: MetaDataProduct;
+    metadata: Record<string, string>;
 }
 
 
@@ -67,9 +52,7 @@ export const getStaticProps: GetStaticProps<{init: DetailProduct  }> = async (co
           .map( (item:Product) =>{
             return {
               nameProducto: item.hrefUrl,
-              metadata: { title: item.name,
-              description: `${item.description}`
-              },
+              metadata: item.metadata || {},
               product:item } as DetailProduct
           });
   
@@ -78,7 +61,7 @@ export const getStaticProps: GetStaticProps<{init: DetailProduct  }> = async (co
     const init: DetailProduct = listProduct.filter((value)=> value.nameProducto === hrefUrlId).at(0) ?? {
       nameProducto: '',
       product: initProduct,
-      metadata: { title: '', description: '' }
+      metadata: { }
     };
     ;
   return { props: { init } };
@@ -91,9 +74,16 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
   <>
       <Head>
         <title>{init.metadata.title ?? ''}</title>
-        <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width" />
-        <meta property="og:title" content={init.metadata.title} key="title" />
-        <meta property="og:description" content={init.metadata.description} key="description" />
+        <meta name="description" content={init.metadata.description || ''} />
+        <meta name="og:title" content={init.metadata.title || ''} />
+        <meta name="og:description" content={init.metadata.description || ''} />
+        <meta name="og:image" content={init.metadata['og:image'] ? `${staticPathSite}${staticPathImages}${init.metadata['og:image']}` : ''} />
+        <meta property="og:image:width" content="40" />
+        <meta property="og:image:height" content="40" />
+        <meta property="og:image:type" content={init.metadata['og:image:type'] || ''}/>
+        <meta property="og:type" content={init.metadata['og:type'] || ''}/>
+        <meta property="og:locale" content={init.metadata['og:locale'] || ''}/>
+        <meta name="keywords" content={init.metadata.keywords || ''} />
       </Head>
         <div className='
           flex flex-col mx-2 my-2

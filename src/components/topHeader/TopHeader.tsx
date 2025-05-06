@@ -1,14 +1,12 @@
-import { FormEvent, useCallback, useEffect,useState } from 'react';
-import SearchCommand from '../search-command/search-command';
-import { loadProduct } from '@/utils';
-import Product from '@/domain/Product';
+import { useState } from 'react';
+import SearchCommand from '@/components/search-command/search-command';
+import { contactData, loadProduct } from '@/utils';
 import { useRouter } from 'next/router';
 import Image from "next/image";
 import { useQuery } from '@tanstack/react-query';
 
 function TopHeader({staticPath}:{staticPath:string}) {
   const statichrefProduct = process.env.NEXT_PUBLIC_PATH_PRODUCTO ?? '';
-  const pathLogoWeb = process.env.NEXT_LOGO ?? '';
   const extension = `${process.env.IS_PROD?.toLowerCase() === 'true'? '.html': ''}`;
   const pageIndex = `${process.env.IS_PROD?.toLowerCase() === 'true'? '/index.html': '/#'}`;
 
@@ -21,15 +19,14 @@ function TopHeader({staticPath}:{staticPath:string}) {
   , queryFn:()=> loadProduct('product')
   , initialData: undefined});
 
-  const onSelectedMethod = (event: FormEvent, 
-    { suggestion, method }:
-    { suggestion: Product; method: string }) => {
-      if(suggestion.hrefUrl) {
-        router.push(`${statichrefProduct}${suggestion.hrefUrl}`);
-      }
-   }
+  const { data: contact } = useQuery({ 
+    queryKey: ['contactData']
+    , queryFn: () => contactData('contactData') 
+    , initialData: undefined});
 
-   const handleClick = (url:string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+   const {icon}:{icon:string} =contact?.metadata || {icon: ''};
+
+   const handleClickPageInit = (url:string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     router.push(url)
    }
@@ -50,12 +47,15 @@ function TopHeader({staticPath}:{staticPath:string}) {
         <div className="flex mx-auto items-center gap-4">
           {/* Brand Logo */}
           <div className="relative min-w-30 min-h-5">
-            <a href={`${pageIndex}`} onClick={handleClick(`${pageIndex}`)} className="block">
-              <Image
-                src={`${staticPath}${pathLogoWeb}`}
-                fill
-                alt="Logo"
-              />
+            <a href={`#`} onClick={handleClickPageInit(`${pageIndex}`)} className="block">
+              { icon !== '' ?
+                    <Image
+                    src={`${staticPath}${icon}`}
+                    fill
+                    alt="Logo"
+                  />:
+                <></>
+              }
             </a>
           </div>
 
@@ -64,7 +64,6 @@ function TopHeader({staticPath}:{staticPath:string}) {
             <SearchCommand
               placeholder="¿Qué estás buscando?"
               lsProduct={lsProduct}
-              onSelected={onSelectedMethod}
               handleSearchClick={handleSearchClick}
               searchQuery={valueNew}
               setSearchQuery={setValueNew}

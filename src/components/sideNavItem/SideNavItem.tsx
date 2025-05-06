@@ -32,7 +32,7 @@ export default function SideNavItem({item,staticPath,delEvent,quantityEvent}:
                     </div>
               </div>
               <div className="grid grid-cols-2 my-2">
-              {
+              { item.selectAddional == undefined ? <></>:
                             Object.keys({...item.selectAddional}).length > 0 ?
                               <>
                                       {
@@ -51,7 +51,7 @@ export default function SideNavItem({item,staticPath,delEvent,quantityEvent}:
                                       }
                               </>
                             :<></>
-                      } 
+                } 
               </div>
               <div className="flex flex-row items-center justify-end gap-2">
                   <Button variant={"outline"} className="rounded-md" 

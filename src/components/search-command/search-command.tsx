@@ -1,19 +1,15 @@
-"use client"
-
 import type React from "react"
-import { FormEvent,useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import type Product from '@/domain/Product';
 
 export default function SearchCommand(
-  {placeholder,lsProduct,searchQuery='',setSearchQuery,onSelected,
+  {placeholder,lsProduct,searchQuery='',setSearchQuery,
    handleSearchClick, handleSuggestionClickRoute }
     :{placeholder:string,lsProduct:Array<Product>
       ,searchQuery:string,setSearchQuery:(value:string) => void
-    onSelected:(event: FormEvent, { suggestion, method}
-      :{suggestion:Product,method:string})=> void,
     handleSearchClick:(e: React.FormEvent<HTMLElement>)=> void,
     handleSuggestionClickRoute:(suggestion: string) => void })
 
@@ -81,7 +77,7 @@ export default function SearchCommand(
       <form onSubmit={handleSearchClickInner} className="flex w-full">
         <Input
           type="text"
-          placeholder="¿Qué estás buscando?"
+          placeholder={placeholder}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className={`rounded-r-none 

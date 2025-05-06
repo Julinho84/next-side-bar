@@ -26,7 +26,6 @@ const nextConfig: NextConfig = {
     NEXT_LOGO: process.env.LOGO_VITRINEAME,
   },
   /* config options here */
-  reactStrictMode: false,
   output: 'export',
   images: {
     loader: 'custom',
@@ -35,6 +34,7 @@ const nextConfig: NextConfig = {
   basePath: isProd ? `${process.env.NEXT_PUBLIC_SITE_PATH ?? ''}` : '',
   distDir: distOut,
   assetPrefix: isProd ? `${process.env.NEXT_PUBLIC_SITE_SUBDIRECTORY ?? ''}` : '',
+  reactStrictMode: false,
 };
 
 export default nextConfig;

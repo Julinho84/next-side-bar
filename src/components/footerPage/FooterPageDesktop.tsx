@@ -31,7 +31,6 @@ export default function FooterPageDesktop() {
 
   //const dispatch = useAppDispatch();
   const router = useRouter();
-  const delivery = `${process.env.IS_PROD?.toLowerCase() === 'true'? '/delivery.html': '/delivery'}`;
   const nosotrosIndex = `${process.env.IS_PROD?.toLowerCase() === 'true'? '/about.html': '/about'}`;
   const questions = `${process.env.IS_PROD?.toLowerCase() === 'true'? '/questions.html': '/questions'}`;
   const privateData = `${process.env.IS_PROD?.toLowerCase() === 'true'? '/privateData.html': '/privateData'}`;
@@ -49,7 +48,7 @@ export default function FooterPageDesktop() {
   
   return (
     <>
-     <div className="flex right-0 fixed bottom-0 z-50 px-10 mb-10">
+     <div className="flex left-0 fixed bottom-0 z-50 px-10 mb-10">
       <Button
             variant={"buy"}
             className={`flex 

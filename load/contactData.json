@@ -4,7 +4,8 @@
   "shopping": "Ariflor",
   "metadata": {
     "title": "Ariflor",
-    "description": "tienda, ropa, jovenes, jovencitas, accesorioss",
+    "description": "tienda, ropa, jovenes, jovencitas, accesorios",
+    "icon": "metadata/shopping/logo.webp",
     "questions": [
       {
         "question": "¿Cómo puedo hacer un pedido?",

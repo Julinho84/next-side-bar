@@ -4,7 +4,6 @@ import ContactData from '@/domain/ContactData';
 import { FaPhoneAlt } from "react-icons/fa";
 import { MdOutlineMailLock } from "react-icons/md";
 import { contactData } from '@/utils';
-import { useScreenWidth } from "@/context/ScreenWidthContext";
 import { ArrowDown,ArrowRight } from "lucide-react"
  
 import { Button } from "@/components/ui/button"
@@ -34,7 +33,7 @@ export const getStaticProps: GetStaticProps<{listInit: InitProps  }> = async (co
       return { props: { listInit } };
     }
   return { 
-      props: { listInit: { metadata: { title:'', description:''} ,
+      props: { listInit: { metadata: { } ,
                           data: { identificacion: '', 
                             owner: '', 
                             email: '', 
@@ -48,8 +47,6 @@ export const getStaticProps: GetStaticProps<{listInit: InitProps  }> = async (co
 };
 
 export default function Questions({ listInit } : InferGetStaticPropsType<typeof getStaticProps>) {
-  const screenWidth = useScreenWidth();
-  const isSmaller:boolean = screenWidth < 640 ? true : false;
   const [isOpen, setIsOpen] = useState<Array<boolean>>([]);
 
  return (
@@ -57,12 +54,18 @@ export default function Questions({ listInit } : InferGetStaticPropsType<typeof 
       <Head>
           <title>{listInit.metadata.title}</title>
           <meta name="description" content={listInit.metadata.description} />
+          <meta name="og:image" content={listInit.metadata.icon} />
+          <meta property="og:image:width" content="40" />
+          <meta property="og:image:height" content="40" />
+          <meta property="og:image:type" content="image/webp"/>
+          <meta name="og:title" content={listInit.metadata.title} />
+          <meta name="og:description" content={listInit.metadata.description} />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
         <div className="flex flex-col gap-4 min-w-full min-h-full isolate mt-2 sm:max-2xl:mt-5 2xl:mt-5">
           <h1 className={'place-self-center mb-8'}> Preguntas Frecuentes</h1>
-         { listInit.metadata.questions && listInit.metadata.questions.length > 0 &&
-          (listInit.metadata.questions as { question: string; answer: string }[])
+         { listInit.data.questions && listInit.data.questions.length > 0 &&
+          (listInit.data.questions as { question: string; answer: string }[])
                       .map((item, index) => (   
                           <Card key={index} className="mx-auto place-items-start min-w-full">
                             <CardContent>

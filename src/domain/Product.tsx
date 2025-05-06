@@ -6,23 +6,22 @@ export default interface Product {
     pathimages: Array<string>;
     percentageDesc: number;
     money: string;
-    description?: string;
     nameShort: string;
     sizes?: Array<string>;
     colors?: Array<string>;
-    hrefUrl?:string;
+    hrefUrl:string;
     subtotal?:number;
-    urlImage?: string;
-    category?: string;
+    urlImage: string;
+    category: string;
     quantity?: number;
-    selectAddional?:any;
-    composeName:string | undefined;
+    selectAddional?: Record<string, string>; //only storage size and color selected
+    metadata?: Record<string, string>; //optional metadata for additional product information
+    composeName:string | undefined; //only concatenate the name of the product with the selected size and color
   }
 
     export const initProduct = {
       name: '',
       nameShort:'',
-      description:'',
       price:0,
       details:'',
       priceOffert:0,
@@ -30,8 +29,10 @@ export default interface Product {
       money: '',
       percentageDesc:0,
       quantity:0,
-      category:'',
-      colors:[],
-      sizes:[],
+      category: '',
+      colors: [],
+      sizes: [],
+      hrefUrl: '',
+      urlImage: '',
       composeName: undefined
     } as Product;

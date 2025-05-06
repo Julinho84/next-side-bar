@@ -9,11 +9,6 @@ import Image from 'next/image';
 import CardProduct from '@/components/cardProduct/CardProduct';
 import { Card, CardContent } from "@/components/ui/card"
 
-interface MetaDataIndex {
-  title: string,
-  description: string,
-}
-
 const staticPathImages:string = process.env.NEXT_PUBLIC_PATH_IMAGES ?? '';
 const statichrefProduct:string = process.env.NEXT_PUBLIC_PATH_PRODUCTO ?? '';
 const staticPathSite = process.env.NEXT_PUBLIC_PATH_SITE ?? '';
@@ -23,7 +18,7 @@ const childrenBannerProductLen:number = Number(process.env.NEXT_LEN_BANNER_PROD 
 
 
 interface InitProps {
-  metadata: MetaDataIndex;
+  metadata: any;
   categoryElements: Array<Category>;
   bannerElements: Array<string>;
   lsProductGrid:Array<Product>;
@@ -67,7 +62,7 @@ export const getStaticProps: GetStaticProps<{listInit: InitProps  }> = async (co
       return { props: { listInit } };
   }
   return { 
-            props: { listInit: { metadata: { title:'', description:''} ,
+            props: { listInit: { metadata: {} ,
                       categoryElements: elements,
                        bannerElements:  [],
                        lsProductGrid:[],
@@ -82,6 +77,12 @@ export default function Home({ listInit } : InferGetStaticPropsType<typeof getSt
       <Head>
           <title>{listInit.metadata.title}</title>
           <meta name="description" content={listInit.metadata.description} />
+          <meta name="og:image" content={`${staticPathSite}${staticPathImages}${listInit.metadata.icon}`} />
+          <meta property="og:image:width" content="40" />
+          <meta property="og:image:height" content="40" />
+          <meta property="og:image:type" content="image/webp"/>
+          <meta name="og:title" content={listInit.metadata.title} />
+          <meta name="og:description" content={listInit.metadata.description} />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
             <BodyContent listElementBanner={listInit.bannerElements} 

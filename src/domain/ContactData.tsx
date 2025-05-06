@@ -7,6 +7,7 @@ export default interface ContactData {
     announcement?:Array<string>;
     phone?: string;
     detailsAdd?:Array<DetailsAbout>;
+    questions?: Array<Record<string, string>>;
     aboutUs?:any;
 }
 
