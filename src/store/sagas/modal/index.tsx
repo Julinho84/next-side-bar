@@ -1,6 +1,6 @@
 import { spawn, call, put, takeLatest } from 'redux-saga/effects';
 import { createAction, PayloadAction } from '@reduxjs/toolkit';
-import { ModalActions } from '../../actions/Modal';
+import { ModalActions } from '@/store/actions/Modal';
 
 export function* setIsModalSaga(action:PayloadAction<boolean>) {
   yield put(ModalActions.isModalshow(action.payload));

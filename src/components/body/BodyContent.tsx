@@ -1,11 +1,12 @@
 import Category from '@/domain/Category';
-import CategoryContent from '@/components/categoryContent/CategoryContent';
 import Product from '@/domain/Product';
-import GridProduct from '@/components/gridProduct/GridProduct';
 import { spawn } from '@/utils';
-import CarouselContaint from '@/components/carouselContaint/CarouselContaint';
 import Autoplay from "embla-carousel-autoplay"
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
+import LoadingSpinner from '@/components/spinner/LoadingSpinner';
+const LazyCarouselContaint = lazy(() => import('./../carouselContaint/CarouselContaint'));
+const LazyCategoryContent = lazy(() => import('./../categoryContent/CategoryContent'));
+const LazyGridProduct = lazy(() => import('./../gridProduct/GridProduct'));
 
 
 function BodyContent(
@@ -28,20 +29,21 @@ function BodyContent(
   )
 
   return ( <>
+   <Suspense fallback={<LoadingSpinner/>}>
     <div className="flex 
         flex-col
         place-items-center
         sm:max-2xl:mx-7 
         2xl:mx-7
         gap-4">
-        <CarouselContaint listElement={listElementBanner}
+        <LazyCarouselContaint listElement={listElementBanner}
                     showArrow={false}
                     plugins={[plugin.current]}
                     classCarouselItemName='place-items-center object-fill'
                     childrenItem={childrenBannerCarrousel || spawn}
                     />
         <h5 className="place-self-center">Recomendados para tí 🥰</h5>
-        <CarouselContaint listElement={lsProductBanner}
+        <LazyCarouselContaint listElement={lsProductBanner}
                           classMainname='w-full'
                           classCarouselItemName='basis
                                      -mx-3
@@ -56,17 +58,18 @@ function BodyContent(
                           childrenItem={childrenProductCarrousel || spawn}
                           />
         <h5 className="place-self-center">Categorias</h5>
-        <CategoryContent listCategory={listCategory} 
+        <LazyCategoryContent listCategory={listCategory} 
                   staticPathImage={staticPathImage} pathSite={`${pathSite}`}
                   extension={extension}/>
         <h5 className="place-self-center">Productos</h5>          
-        <GridProduct listproduct={lsProductGrid}
+        <LazyGridProduct listproduct={lsProductGrid}
               staticPathSite={pathSite}
               staticPathImage={staticPathImage}
               statichrefProduct={statichrefProduct}
               extension = {extension}
                           />
     </div>
+    </Suspense>
     </>);
 }
 export default BodyContent;

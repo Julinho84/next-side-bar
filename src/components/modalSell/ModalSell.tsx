@@ -73,7 +73,7 @@ export default function ModalSell() {
                     , message);
                   }
               }
-            message = `${message} %0a📱 Favor%20contactarse%20conmigo%20%20a%20la%20brevedad.`
+            message = `${message}%0a%0a📱 Favor%20contactarse%20conmigo%20%20a%20la%20brevedad.`
             const textUrimessage = `${urlWhatsapp}phone=${phoneOwner}&text=${message}`;
             console.log(textUrimessage);  
             setMessage(textUrimessage);

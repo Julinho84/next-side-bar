@@ -2,11 +2,12 @@ import { formatCurrency,mapComponentNames } from "@/utils";
 import  Product  from '@/domain/Product';
 import { useAppDispatch } from "@/store";
 import { CartActionsSaga } from '@/store/sagas/cart';
-import { ReactElement, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button";
 import ComboBox from "@/components/combo/Combo";
 import { ShoppingBasket } from 'lucide-react';
+import LoadingSpinner from "../spinner/LoadingSpinner";
 
 
 
@@ -16,6 +17,18 @@ import { ShoppingBasket } from 'lucide-react';
     , className?:string
    }
   ) {
+
+    const [isLoading, setIsLoading] = useState(true);
+    useEffect(() => {
+      // Set a delay of 2 seconds (2000ms)
+      const timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 3000);
+  
+      // Cleanup the timer when the component unmounts
+      return () => clearTimeout(timer);
+    }, []);
+
     const [selectSize,setSelectSize] = useState<string>('');
     const [selectColor,setSelectColor] = useState<string>('');
 
@@ -44,7 +57,7 @@ import { ShoppingBasket } from 'lucide-react';
               e.preventDefault();
               item.selectAddional = { color:selectColor, talla:selectSize};
               const composeNameJoin:string = Object.keys({...item.selectAddional}).reduce((acc: string, value: string) => {
-                                      return `${acc}-${item.selectAddional[value]}`;
+                                      return `${acc}-${item.selectAddional![value]}`;
               }, '');
               item.composeName = Object.keys({...item.selectAddional}).length > 0? `${item.nameShort}${composeNameJoin}`:item.nameShort
               dispatch(CartActionsSaga.addBuy(item));
@@ -52,7 +65,7 @@ import { ShoppingBasket } from 'lucide-react';
     
     return ( 
       <>
-        <div  className={cn(
+         <div  className={cn(
                 "m-3 sm:max-2xl:m-0 2xl:m-0",
                 className
               )}>
@@ -162,5 +175,5 @@ import { ShoppingBasket } from 'lucide-react';
                 ):<></>}
               </div>
         </div>
-        </>);
+      </>);
   }

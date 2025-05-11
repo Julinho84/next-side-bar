@@ -6,19 +6,22 @@ import { loadProduct, spawn } from '@/utils';
 import ShareButton from '@/components/shareButton/ShareButton';
 import Image  from 'next/image';
 import CarouselContaintProduct from '@/components/carouselContaint/CarouselContainProduct';
+import BodyProduct from '@/components/body/BodyProduct';
 
 const staticPathImages = process.env.NEXT_PUBLIC_PATH_IMAGES;
 const staticPathSite = process.env.NEXT_PUBLIC_PATH_SITE ?? '';
 
 const productBanner = (urlImages:string):React.ReactNode =>  (<>
   <Image src={`${staticPathSite}${staticPathImages}${urlImages}`} 
-              className="w-full max-h-[40vh] sm:max-h-[50vh] md:max-lg:max-h-[60vh] xl:max-2xl:max-h-[70vh] 2xl:max-h-[70vh] rounded-md" alt=""
-               width={200} height={50}/>
+              className="w-full max-h-[40vh] sm:max-h-[50vh] md:max-lg:max-h-[60vh] xl:max-2xl:max-h-[90vh] 2xl:max-h-[90vh] rounded-md" alt=""
+               width={0} height={0}/>
 </>);
 
 const productBannerNano = (urlImages:string):React.ReactNode =>  (<>
   <Image src={`${staticPathSite}${staticPathImages}${urlImages}`} 
-              className="hover:opacity-70 object-contain md:object-cover" alt="" width={200} height={50}/>
+              className="hover:opacity-70 object-contain md:object-cover" 
+              alt="" 
+              width={200} height={80}/>
 </>);
 
 
@@ -75,15 +78,15 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
       <Head>
         <title>{init.metadata.title ?? ''}</title>
         <meta name="description" content={init.metadata.description || ''} />
-        <meta name="og:title" content={init.metadata.title || ''} />
-        <meta name="og:description" content={init.metadata.description || ''} />
-        <meta name="og:image" content={init.metadata['og:image'] ? `${staticPathSite}${staticPathImages}${init.metadata['og:image']}` : ''} />
+        <meta name="keywords" content={init.metadata.keywords || ''} />
+        <meta property="og:title" content={init.metadata.title || ''} />
+        <meta property="og:description" content={init.metadata.description || ''} />
+        <meta property="og:image" content={init.metadata['og:image'] ? `${staticPathSite}${staticPathImages}${init.metadata['og:image']}` : ''} />
         <meta property="og:image:width" content="40" />
         <meta property="og:image:height" content="40" />
         <meta property="og:image:type" content={init.metadata['og:image:type'] || ''}/>
         <meta property="og:type" content={init.metadata['og:type'] || ''}/>
         <meta property="og:locale" content={init.metadata['og:locale'] || ''}/>
-        <meta name="keywords" content={init.metadata.keywords || ''} />
       </Head>
         <div className='
           flex flex-col mx-2 my-2
@@ -97,7 +100,11 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
           lg:gap-10
           xl:gap-10
           2xl:gap-25'>
-              <CarouselContaintProduct classMainname={'flex flex-col sm:max-2xl:basis-1/2 2xl:basis-1/2 gap-4'} 
+            <BodyProduct 
+              product={init.product}
+              productBanner={productBanner} 
+              productBannerNano={productBannerNano} />
+              {/* <CarouselContaintProduct classMainname={'flex flex-col sm:max-2xl:basis-1/2 2xl:basis-1/2 gap-4'} 
                                 classCarouselContentName='place-items-center 
                                                           sm:max-2xl:place-items-start 
                                                           2xl:place-items-start'
@@ -108,12 +115,12 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
                                 showArrow={false}
                                 showCustomPadding={true} />
               {/* <ShareButton text={init.product.name} /> */}
-              <CardProductDetails className='place-items-start 
+            {/*  <CardProductDetails className='place-items-start 
                   sm:max-2xl:basis-1/2 
                   2xl:basis-1/2 
                   sm:max-2xl:place-items-end 
                   2xl:place-items-start 
-                  xs:w-full' product={init.product} />
+                  xs:w-full' product={init.product} /> */}
         </div>
     </>
 );

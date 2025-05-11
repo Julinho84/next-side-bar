@@ -1,6 +1,6 @@
 import { spawn, put, takeLatest,select,take,call,cps } from 'redux-saga/effects';
 import { createAction, PayloadAction } from '@reduxjs/toolkit';
-import { CartActions } from '../../actions/cart';
+import { CartActions } from '@/store/actions/cart';
 import {RootState} from '@/store';
 import { SagaIterator } from 'redux-saga';
 import BuyCart from '@/domain/BuyCart';

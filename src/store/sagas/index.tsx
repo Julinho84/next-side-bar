@@ -1,7 +1,7 @@
 import { fork,all } from 'redux-saga/effects';
-import CartSaga from './cart';
-import SideNavSaga from './sideNav';
-import ModalSaga from './modal';
+import CartSaga from '@/store/sagas/cart';
+import SideNavSaga from '@/store/sagas/sideNav';
+import ModalSaga from '@/store/sagas/modal';
 
 export default function* rootSaga() {
   yield all([

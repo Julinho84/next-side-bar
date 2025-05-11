@@ -3,6 +3,7 @@ import createSagaMiddleware from "redux-saga";
 import reducers from "./actions";
 import { useDispatch, useSelector, TypedUseSelectorHook } from "react-redux";
 import watchFetchData from "./sagas";
+import { createWrapper } from 'next-redux-wrapper';
 const { logger } = require('redux-logger');
 
 const sagaMiddleware = createSagaMiddleware();
@@ -26,8 +27,13 @@ sagaMiddleware.run(watchFetchData);
 
 export default store;
 
+type AppStore = typeof store;
 export type RootState = ReturnType<typeof store.getState>;
 type AppDispatch = typeof store.dispatch;
 
-export const useAppDispatch = useDispatch.withTypes<AppDispatch>() // Export a hook that can be reused to resolve types
+
+export const useAppDispatch: () => AppDispatch = useDispatch;
+//export const useAppDispatch = useDispatch.withTypes<AppDispatch>() // Export a hook that can be reused to resolve types
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;
+const makeStore = () => store;
+export const wrapper = createWrapper<AppStore>(makeStore);

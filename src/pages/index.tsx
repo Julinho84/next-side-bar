@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import BodyContent from "@/components/bodyContent/BodyContent";
+import BodyContent from "@/components/body/BodyContent";
 import { GetStaticProps, InferGetStaticPropsType } from "next";
 import { loadCategory, loadProduct,contactData } from '@/utils';
 import Category from '@/domain/Category';

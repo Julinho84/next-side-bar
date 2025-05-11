@@ -45,8 +45,8 @@ export default function SearchCommand(
       if (searchQuery.trim().length > 0) {
         const filteredSuggestions = lsProduct.filter(product =>
           product.name.toLowerCase()
-          .normalize("NFD").replace(/\u0300 \u836f/g,"")
-          .includes(searchQuery.toLowerCase()),
+          .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+          .includes(searchQuery.toLowerCase())
         )
         setSuggestions(filteredSuggestions)
         setShowSuggestions(true)
@@ -101,7 +101,7 @@ export default function SearchCommand(
               <li
                 key={_increment}
                 className="cursor-pointer px-4 py-2 hover:bg-gray-100"
-                onClick={() => handleSuggestionClick(suggestion.name)}
+                onClick={() => handleSuggestionClick(suggestion.hrefUrl)}
               >
                 <div className="flex items-center">
                   <Search className="mr-2 h-4 w-4 text-gray-400" />

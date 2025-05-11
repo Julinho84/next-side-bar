@@ -17,7 +17,7 @@ import { CartActionsSaga } from '@/store/sagas/cart';
 
 
 
-export default function CarouselContaintProduct<T>(
+export default function CarouselContaintProduct(
   {
     classMainname,
     listElement,
@@ -31,9 +31,9 @@ export default function CarouselContaintProduct<T>(
     ...carouselProps
   }: {
     classMainname?: string;
-    listElement: Array<T>;
-    childrenItem: (item: T) => React.ReactNode;
-    childrenItemNano?: (item: T) => React.ReactNode;
+    listElement: Array<string>;
+    childrenItem: (item: string) => React.ReactNode;
+    childrenItemNano?: (item: string) => React.ReactNode;
     classCarouselContentName?: string;
     classCarouselItemName?: string;
     showArrow?: boolean;

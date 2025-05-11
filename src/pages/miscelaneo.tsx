@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import { GetStaticProps, InferGetStaticPropsType } from "next";
-import GridProductPages  from '@/components/gridProductPage/GridProductPage';
+import BodyCategoryMisc from '@/components/body/BodyCategoryMisc';
 import { contactData, loadProduct } from '@/utils';
 import Product from '@/domain/Product';
 import ContactData from '@/domain/ContactData';
@@ -34,7 +34,7 @@ export default function Miscelaneo({ init } : InferGetStaticPropsType<typeof get
        <>
            <Head>
              <title>{init.metadata.title}</title>
-             <meta name="description" content={init.metadata.description} />
+            <meta name="description" content={init.metadata.description} />
             <meta name="og:image" content={init.metadata.icon} />
             <meta property="og:image:width" content="40" />
             <meta property="og:image:height" content="40" />
@@ -43,7 +43,7 @@ export default function Miscelaneo({ init } : InferGetStaticPropsType<typeof get
             <meta name="og:description" content={init.metadata.description} />
             <meta name="viewport" content="width=device-width, initial-scale=1" />
            </Head>
-                  <GridProductPages listproduct={init.listprodSumary}
+                  <BodyCategoryMisc listprodSumary={init.listprodSumary}
                   staticPathSite={staticPathSite}
                   staticPathImage={staticPathImage}
                   statichrefProduct={statichrefProduct}
