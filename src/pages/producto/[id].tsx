@@ -104,23 +104,6 @@ export default function Producto({ init } : InferGetStaticPropsType<typeof getSt
               product={init.product}
               productBanner={productBanner} 
               productBannerNano={productBannerNano} />
-              {/* <CarouselContaintProduct classMainname={'flex flex-col sm:max-2xl:basis-1/2 2xl:basis-1/2 gap-4'} 
-                                classCarouselContentName='place-items-center 
-                                                          sm:max-2xl:place-items-start 
-                                                          2xl:place-items-start'
-                                listElement={init.product.pathimages}
-                                product={init.product}
-                                childrenItem={productBanner}
-                                childrenItemNano={productBannerNano}
-                                showArrow={false}
-                                showCustomPadding={true} />
-              {/* <ShareButton text={init.product.name} /> */}
-            {/*  <CardProductDetails className='place-items-start 
-                  sm:max-2xl:basis-1/2 
-                  2xl:basis-1/2 
-                  sm:max-2xl:place-items-end 
-                  2xl:place-items-start 
-                  xs:w-full' product={init.product} /> */}
         </div>
     </>
 );

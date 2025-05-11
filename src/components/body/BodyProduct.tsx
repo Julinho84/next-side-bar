@@ -1,8 +1,9 @@
 import Product from '@/domain/Product';
 import React, { Suspense, lazy } from 'react';
 import LoadingSpinner from '@/components/spinner/LoadingSpinner';
-const LazyCardProductDetails = lazy(() => import('./../cardProductDetails/CardProductDetails'));
-const LazyCarouselContainProduct = lazy(() => import('./../carouselContaint/CarouselContainProduct'));
+import ShareButton from '@/components/shareButton/ShareButton';
+const LazyCardProductDetails = lazy(() => import('@/components/cardProductDetails/CardProductDetails'));
+const LazyCarouselContainProduct = lazy(() => import('@/components/carouselContaint/CarouselContainProduct'));
 
 export default function BodyProduct(
   {product,productBanner,productBannerNano
@@ -26,7 +27,7 @@ export default function BodyProduct(
                                         childrenItemNano={productBannerNano}
                                         showArrow={false}
                                         showCustomPadding={true} />
-                      {/* <ShareButton text={init.product.name} /> */}
+                      <ShareButton text={product.name} />
                       <LazyCardProductDetails className='place-items-start 
                           sm:max-2xl:basis-1/2 
                           2xl:basis-1/2 

@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from "react";
-import {
-  FaWhatsapp,
-  FaRegClipboard,
-  FaClipboardCheck,
-} from "react-icons/fa";
+import { Share2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
 
 const ShareButton = ({ text }:{ text:string}) => {
-
 
   const [hostpathName,setHostpathName] = useState<string>('');
 
@@ -23,11 +20,10 @@ const ShareButton = ({ text }:{ text:string}) => {
 
 
   return (
-        <button className='position-absolute p-2 translate-middle btn btn-secondary rounded-circle hover:bg-green-600 transition duration-200'
-            onClick={handleWhatsAppShare} style={{top:'20vw',left:'80vw'}}>
-                        <i className="bi bi-share" style={{color:'white'}}></i>
-        </button>
+        <Button variant="link" className='abosolute rounded-circle transition duration-200'
+            onClick={handleWhatsAppShare} >
+                        <Share2 className="w-6 h-6 text-background" />
+        </Button>
   );
 };
-
 export default ShareButton;
