@@ -1,11 +1,8 @@
 import Head from 'next/head';
 import { GetStaticProps, InferGetStaticPropsType } from "next";
-import CardProductDetails from '@/components/cardProductDetails/CardProductDetails';
 import Product, { initProduct }  from '@/domain/Product';
-import { loadProduct, spawn } from '@/utils';
-import ShareButton from '@/components/shareButton/ShareButton';
+import { loadProduct } from '@/utils';
 import Image  from 'next/image';
-import CarouselContaintProduct from '@/components/carouselContaint/CarouselContainProduct';
 import BodyProduct from '@/components/body/BodyProduct';
 
 const staticPathImages = process.env.NEXT_PUBLIC_PATH_IMAGES;
