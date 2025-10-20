@@ -17,7 +17,7 @@ export default function SideNavFoot({subtotal,moneda}:{subtotal:number,moneda:st
 
     const [disabledButton, setDisabledButton] = useState<boolean>(true);
     const { setIsSettingsOpen } = useDialogWidth();
-    const screenWidth = useScreenWidth();
+    const { screenWidth } = useScreenWidth();
     const isSmaller:boolean = screenWidth < 640 ? true : false;
 
     useEffect(() => {

@@ -1,23 +1,32 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
 
-const ScreenWidthContext = createContext<number | null>(null);
+type ScreenContextType = {
+    screenWidth: number;
+    agent: string;
+  }
+
+const ScreenWidthContext = createContext<ScreenContextType>({ } as ScreenContextType);
 
 export const ScreenWidthProvider = ({ children }: { children: React.ReactNode }) => {
-
-  const { data: screenWidth } = useQuery({
-    queryKey: ["screenWidth"],
-    queryFn: () => new Promise<number>((resolve) => {
-      const handleResize = () => resolve(window.innerWidth);
+  const [screenWidth, setScreenWidth] = useState<number>(0);
+  const [agent, setAgent] = useState<string>('');
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const handleResize = () => setScreenWidth(window.innerWidth);
+      const agent = () => setAgent(navigator.userAgent);
       handleResize(); // Set initial screen width
+      agent(); // Set initial user agent
       window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize); // Cleanup
-    }),
-    initialData: typeof window !== "undefined" ? window.innerWidth : null, // Set initial data
-  });
+      window.addEventListener("DOMContentLoaded", agent);
+      return () => {
+        window.removeEventListener("resize", handleResize);
+        window.removeEventListener("DOMContentLoaded", agent);
+      }// Cleanup
+        }
+      }, []);
 
   return (
-    <ScreenWidthContext.Provider value={screenWidth}>
+    <ScreenWidthContext.Provider value={{ screenWidth, agent }}>
       {children}
     </ScreenWidthContext.Provider>
   );

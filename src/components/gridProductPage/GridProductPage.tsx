@@ -18,7 +18,7 @@ export default function GridProductPages(
     }) {   
       const [listproductFilter,setListproductFilter] = useState<Array<Product>>(listproduct);
       const searchParams = useSearchParams();
-      const screenWidth = useScreenWidth();
+      const {screenWidth } = useScreenWidth();
       const search: string = searchParams.get('search') ?? '';
       const limitd = screenWidth > 640 ? parseInt(process.env.NEXT_PAGINATION ?? "1") 
                                         : parseInt(process.env.NEXT_PAGINATION_SMALL ?? "1");

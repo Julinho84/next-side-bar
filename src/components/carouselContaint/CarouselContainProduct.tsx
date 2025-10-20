@@ -47,7 +47,7 @@ export default function CarouselContaintProduct(
   const [api, setApi] = useState<CarouselApi>();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const pswpRef = useRef<PhotoSwipe | null>(null);
-  const screenWidth = useScreenWidth();
+  const {screenWidth } = useScreenWidth();
   const isSmaller:boolean = screenWidth < 640 ? true : false;
 
    const itemGalaries:Array<GalleryItem>= itemsGalery({listElement:listElement,

@@ -44,7 +44,7 @@ export const getStaticProps: GetStaticProps<{listInit: InitProps  }> = async (co
 };
 
 export default function Contact({ listInit } : InferGetStaticPropsType<typeof getStaticProps>) {
-  const screenWidth = useScreenWidth();
+  const { screenWidth } = useScreenWidth();
   const isSmaller:boolean = screenWidth < 640 ? true : false;
 
  return (

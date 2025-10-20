@@ -21,7 +21,7 @@ export function AppSidebar(
 
   const { open, setOpen,openMobile,setOpenMobile } = useSidebar();
   
-  const screenWidth = useScreenWidth();
+  const {screenWidth} = useScreenWidth();
   const isSmaller:boolean = screenWidth < 640 ? true : false;
 
   const {items:listaProductosReducer} = useAppSelector(

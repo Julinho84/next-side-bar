@@ -41,7 +41,7 @@ export const getStaticProps: GetStaticProps<{listInit: InitProps  }> = async (co
 export default function About({ listInit } : InferGetStaticPropsType<typeof getStaticProps>) {
   const staticPathImages = process.env.NEXT_PUBLIC_PATH_IMAGES ?? '';
   const staticPath = process.env.NEXT_PUBLIC_SITE_PATH ?? '';
-  const screenWidth = useScreenWidth();
+  const { screenWidth } = useScreenWidth();
   const isSmaller:boolean = screenWidth < 640 ? true : false;
   const [isOpen, setIsOpen] = useState<Array<boolean>>([]);
 

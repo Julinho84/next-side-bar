@@ -4,7 +4,7 @@ import FooterPageDesktop from "@/components/footerPage/FooterPageDesktop";
 
 export default function FooterPage() {
     
-    const screenWidth = useScreenWidth();
+    const {screenWidth} = useScreenWidth();
     const isSmaller:boolean = screenWidth < 640 ? true : false;
     
     return (<>
