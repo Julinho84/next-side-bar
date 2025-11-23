@@ -1,0 +1,25 @@
+NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_PATH_IMAGES= /assets/images/
+NEXT_PUBLIC_PATH_CATEGORY= /categoria/
+NEXT_PUBLIC_PATH_PRODUCTO= /producto/
+NEXT_PUBLIC_SITE_PATH= /cl/rich
+NEXT_PUBLIC_SITE_SUBDIRECTORY= /cl/rich
+# http://34.0.62.213/avemipe
+NEXT_PUBLIC_CLIENT_ID= 1
+NEXT_PUBLIC_DIST_DIR= /rich
+NODE_ENV= production
+#NEXT_HOST='http://127.0.0.1:5500'
+NEXT_HOST=
+NEXT_PUBLIC_WHATSAPP= 'https://api.whatsapp.com/send?'
+PATH_FILES= %/load
+PAGINATION= 8
+PAGINATION_SMALL= 4
+LEN_BANNER_PROD= 4
+LEN_GRID_PROD= 6
+PHONE_VITRINEAME= +51963233863
+NAME_VITRINEAME= Vitrineame
+THEME_VITRINEAME= neon
+PATH_IMAGES_BUILD= /public/assets/images/
+#'http://34.0.62.213'
+# http://34.0.62.213/
+# https://storage.googleapis.com
